@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('ditado', {
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  updateSettings: (partial) => ipcRenderer.invoke('settings:update', partial),
+  setApiKey: (key, provider) => ipcRenderer.invoke('settings:setApiKey', key, provider),
+  clearApiKey: (provider) => ipcRenderer.invoke('settings:clearApiKey', provider),
+  listModels: () => ipcRenderer.invoke('models:list'),
+  recordHotkey: () => ipcRenderer.invoke('hotkey:record'),
+  cancelHotkeyRecording: () => ipcRenderer.invoke('hotkey:cancelRecord'),
+  listHistory: () => ipcRenderer.invoke('history:list'),
+  clearHistory: () => ipcRenderer.invoke('history:clear'),
+  deleteHistoryEntry: (id) => ipcRenderer.invoke('history:delete', id),
+  historyAudio: (name) => ipcRenderer.invoke('history:audio', name),
+  retryHistoryEntry: (id) => ipcRenderer.invoke('history:retry', id),
+  copy: (text) => ipcRenderer.invoke('clipboard:copy', text),
+  openGroqKeys: () => ipcRenderer.invoke('app:openLink', 'groqKeys'),
+  openLink: (name) => ipcRenderer.invoke('app:openLink', name),
+  readKeyFromClipboard: () => ipcRenderer.invoke('onboarding:readKeyFromClipboard'),
+  finishOnboarding: () => ipcRenderer.invoke('onboarding:finish'),
+  openOnboarding: () => ipcRenderer.invoke('onboarding:open'),
+  exportDictionary: () => ipcRenderer.invoke('dictionary:export'),
+  importDictionary: () => ipcRenderer.invoke('dictionary:import'),
+  onHistoryChanged: (cb) => ipcRenderer.on('history:changed', () => cb()),
+});

@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+      body { display: flex; align-items: center; justify-content: center; font: 13px "Segoe UI", sans-serif; }
+      .pill {
+        display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
+        background: rgba(20, 20, 24, 0.92); color: #f2f2f2; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        opacity: 0; transform: translateY(6px); transition: opacity 120ms, transform 120ms;
+      }
+      .pill.visible { opacity: 1; transform: none; }
+      .bars { display: flex; align-items: center; gap: 3px; height: 18px; }
+      .bars span { width: 3px; height: 4px; border-radius: 2px; background: #7dd3fc; transition: height 60ms; }
+      .spinner { width: 14px; height: 14px; border: 2px solid #555; border-top-color: #7dd3fc; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
+      .locked { box-shadow: 0 0 0 2px #f59e0b, 0 4px 16px rgba(0, 0, 0, 0.35); }
+      .locked .bars span { background: #fbbf24; }
+      .error .bars, .info .bars { display: none; }
+      .error { color: #fca5a5; }
+      .busy .bars { display: none; }
+      .busy .spinner { display: block; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div class="pill" id="pill">
+      <div class="bars" id="bars"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="spinner"></div>
+      <div id="label"></div>
+    </div>
+    <script src="overlay.js"></script>
+  </body>
+</html>

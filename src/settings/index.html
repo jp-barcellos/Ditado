@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' mediastream: blob:" />
+    <title>Ditado — Configurações</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="sidebar">
+      <div class="brand"><img src="../../assets/icon.png" alt="" class="logo" />Ditado</div>
+      <button class="nav active" data-page="geral">Geral</button>
+      <button class="nav" data-page="ia">Transcrição e IA</button>
+      <button class="nav" data-page="dicionario">Dicionário</button>
+      <button class="nav" data-page="historico">Histórico</button>
+      <div id="version" class="version"></div>
+    </nav>
+
+    <main>
+      <!-- GERAL -->
+      <section id="page-geral" class="page active">
+        <h1>Geral</h1>
+
+        <div class="card howto">
+          <h2>Como usar</h2>
+          <ul id="howto-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Atalho para falar</h2>
+              <p class="hint">A tecla ou combinação que você segura para ditar.</p>
+            </div>
+            <div class="right">
+              <div id="hotkey-chips" class="chips"></div>
+              <button id="hotkey-change" class="btn">Gravar outro</button>
+            </div>
+          </div>
+          <div class="presets">
+            <span class="hint">Atalhos prontos:</span>
+            <div id="hotkey-presets" class="right"></div>
+          </div>
+          <p id="hotkey-recording" class="notice hidden">Pressione as teclas do novo atalho e solte. Esc cancela.</p>
+          <p id="hotkey-note" class="notice hidden"></p>
+          <p id="hotkey-warning" class="warning hidden"></p>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Mãos livres com dois toques</h2>
+              <p class="hint">Dois toques rápidos no atalho travam a gravação, sem precisar segurar. Um toque a mais termina.</p>
+            </div>
+            <label class="switch right"><input id="double-tap" type="checkbox" /><span></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Iniciar com o Windows</h2>
+              <p id="login-hint" class="hint">O Ditado abre sozinho na bandeja quando você liga o computador.</p>
+            </div>
+            <label class="switch right"><input id="open-at-login" type="checkbox" /><span></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Idioma</h2>
+              <p class="hint">Idioma em que você vai falar.</p>
+            </div>
+            <select id="language" class="right"></select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Microfone</h2>
+              <p class="hint">Use "Testar" para ver se o nível se mexe quando você fala.</p>
+            </div>
+            <div class="right">
+              <select id="microphone"></select>
+              <button id="mic-test" class="btn">Testar</button>
+            </div>
+          </div>
+          <div id="mic-meter" class="meter hidden"><div id="mic-meter-bar"></div></div>
+          <div class="row sub">
+            <div>
+              <h2>Manter o microfone pronto</h2>
+              <p class="hint">Abrir o microfone leva até 1 segundo; com ele pronto, a gravação começa na hora. Enquanto estiver pronto, o ícone de microfone do Windows fica aceso, mas nada é gravado nem enviado fora do atalho.</p>
+            </div>
+            <select id="mic-warm" class="right">
+              <option value="off">Não (abre a cada ditado)</option>
+              <option value="recent">Por 2 minutos depois de cada ditado</option>
+              <option value="always">Sempre (início instantâneo)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- IA -->
+      <section id="page-ia" class="page">
+        <h1>Transcrição e IA</h1>
+
+        <div class="card">
+          <h2>Serviço de IA</h2>
+          <p class="hint">Quem transcreve e revisa seus ditados. Cada um usa a sua própria chave.</p>
+          <div id="provider-choices" class="choices"></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2 id="key-title">Chave</h2>
+              <p class="hint">Guardada criptografada pelo Windows, só neste computador.</p>
+            </div>
+            <div id="key-status" class="right"></div>
+          </div>
+          <div id="key-form" class="key-form hidden">
+            <input id="key-input" type="password" autocomplete="off" spellcheck="false" />
+            <button id="key-save" class="btn primary">Salvar</button>
+            <button id="key-cancel" class="btn">Cancelar</button>
+          </div>
+          <p id="key-message" class="hint"></p>
+
+          <details class="help" data-provider="groq">
+            <summary>Como criar uma chave grátis na Groq</summary>
+            <ol>
+              <li>Clique em <a href="#" data-link="groqKeys">abrir o site da Groq</a> e entre com sua conta Google ou e-mail (sem cartão de crédito).</li>
+              <li>Na página <strong>API Keys</strong>, clique em <strong>Create API Key</strong>, dê um nome (ex.: Ditado) e confirme.</li>
+              <li>Copie a chave (começa com <code>gsk_</code>; ela só aparece uma vez) e cole aqui.</li>
+              <li>Recomendado: em <a href="#" data-link="groqDataControls">Settings → Data Controls</a>, ligue <strong>Global ZDR</strong> para a Groq não guardar seus ditados.</li>
+            </ol>
+            <button class="btn open-onboarding">Abrir o assistente de configuração</button>
+          </details>
+
+          <details class="help" data-provider="gemini">
+            <summary>Como criar uma chave do Gemini</summary>
+            <ol>
+              <li><strong>Na empresa:</strong> use a chave que a TI forneceu (de um projeto do Google Cloud com faturamento ativo). Ela começa com <code>AIza</code>. Cole aqui e pronto.</li>
+              <li><strong>Por conta própria:</strong> clique em <a href="#" data-link="geminiKeys">abrir o Google AI Studio</a> e entre com sua conta Google.</li>
+              <li>Clique em <strong>Create API key</strong>, escolha (ou crie) um projeto e confirme.</li>
+              <li>Copie a chave (começa com <code>AIza</code>) e cole aqui.</li>
+              <li><strong>Privacidade:</strong> no nível gratuito, o Google pode usar o conteúdo enviado para melhorar os produtos dele. Com faturamento ativo no projeto, não usa. Veja os <a href="#" data-link="geminiTerms">termos</a>.</li>
+            </ol>
+            <button class="btn open-onboarding">Abrir o assistente de configuração</button>
+          </details>
+        </div>
+
+        <!-- Groq: modelos de transcrição e de formatação separados -->
+        <div class="card" data-provider="groq">
+          <div class="row">
+            <div>
+              <h2>Modelos de transcrição</h2>
+              <p class="hint">Usados em ordem. O seguinte só entra se o anterior falhar ou bater no limite.</p>
+            </div>
+            <button class="btn right models-reload">Atualizar lista</button>
+          </div>
+          <ol id="transcribe-models" class="model-list"></ol>
+        </div>
+
+        <!-- Gemini: cada modelo transcreve e formata numa chamada só -->
+        <div class="card" data-provider="gemini">
+          <div class="row">
+            <div>
+              <h2>Modelos do Gemini</h2>
+              <p class="hint">Cada modelo transcreve e revisa numa chamada só. Usados em ordem; o seguinte entra se o anterior falhar ou bater no limite.</p>
+            </div>
+            <button class="btn right models-reload">Atualizar lista</button>
+          </div>
+          <ol id="gemini-models" class="model-list"></ol>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Formatação por IA</h2>
+              <p class="hint">Pontuação, maiúsculas, nomes próprios e remoção de hesitações.</p>
+            </div>
+            <label class="switch right"><input id="format" type="checkbox" /><span></span></label>
+          </div>
+          <ol id="format-models" class="model-list" data-provider="groq"></ol>
+        </div>
+
+        <div class="card" id="prompt-card">
+          <div class="row">
+            <div>
+              <h2>Instruções para a IA (prompt)</h2>
+              <p class="hint">O que a IA segue ao revisar seus ditados, na Groq e no Gemini. A transcrição chega entre &lt;ditado&gt; e &lt;/ditado&gt;. Exemplos: "use português de Portugal", "escreva sempre de forma formal", "mantenha gírias".</p>
+            </div>
+            <span id="prompt-status" class="chip right"></span>
+          </div>
+          <textarea id="prompt-text" class="prompt-text" rows="14" spellcheck="false"></textarea>
+          <div class="prompt-actions">
+            <button id="prompt-reset" class="btn">Restaurar padrão</button>
+            <button id="prompt-save" class="btn primary">Salvar instruções</button>
+          </div>
+        </div>
+        <p id="models-message" class="hint"></p>
+      </section>
+
+      <!-- DICIONÁRIO -->
+      <section id="page-dicionario" class="page">
+        <div class="row">
+          <h1>Dicionário</h1>
+          <div class="right">
+            <button id="dict-import" class="btn">Importar</button>
+            <button id="dict-export" class="btn">Exportar</button>
+          </div>
+        </div>
+        <p class="hint intro">Nomes de sistemas, pessoas, clientes e siglas que a IA não conhece. Ao ditar algo que soe como um destes termos, ela escreve com a grafia certa, desde que o contexto indique que é o termo. Para compartilhar uma lista com a equipe, use Exportar e Importar.</p>
+
+        <div class="card">
+          <h2 id="dict-form-title">Adicionar termo</h2>
+          <div class="dict-form">
+            <label for="dict-term">Como se escreve</label>
+            <label for="dict-hints">Como pode soar <span class="hint">(opcional, separe por vírgula)</span></label>
+            <span></span>
+            <input id="dict-term" type="text" maxlength="100" placeholder="Ex.: nome do sistema" spellcheck="false" />
+            <input id="dict-hints" type="text" placeholder="Ex.: o jeito como você fala o nome" spellcheck="false" />
+            <div class="dict-buttons">
+              <button id="dict-cancel" class="btn hidden">Cancelar</button>
+              <button id="dict-save" class="btn primary">Adicionar</button>
+            </div>
+          </div>
+          <label class="check small"><input id="dict-force" type="checkbox" /><span>Sempre trocar: substitui as variações pelo termo em qualquer frase. Use só se elas nunca forem palavras comuns.</span></label>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <h2 id="dict-count">Termos cadastrados</h2>
+            <input id="dict-search" type="search" class="right" placeholder="Buscar…" />
+          </div>
+          <table class="dict-table">
+            <thead>
+              <tr><th>Termo</th><th>Como pode soar</th><th>Sempre trocar</th><th></th></tr>
+            </thead>
+            <tbody id="dict-list"></tbody>
+          </table>
+          <p id="dict-empty" class="empty hidden"></p>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section id="page-historico" class="page">
+        <div class="row">
+          <h1>Histórico</h1>
+          <div class="right">
+            <input id="history-search" type="search" placeholder="Buscar…" />
+            <button id="history-clear" class="btn danger">Apagar tudo</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Guardar histórico</h2>
+              <p class="hint">Os ditados ficam só neste computador. Desligado, nada é guardado.</p>
+            </div>
+            <label class="switch right"><input id="save-history" type="checkbox" /><span></span></label>
+          </div>
+          <div id="history-options">
+            <div class="row sub">
+              <div>
+                <h2>Guardar o áudio de cada ditado</h2>
+                <p class="hint">Para ouvir de novo ou refazer a transcrição.</p>
+              </div>
+              <label class="switch right"><input id="save-audio" type="checkbox" /><span></span></label>
+            </div>
+            <div class="row sub">
+              <div>
+                <h2>Apagar automaticamente</h2>
+                <p class="hint">Ditados e áudios mais antigos que isso são apagados.</p>
+              </div>
+              <select id="retention" class="right">
+                <option value="1">Depois de 1 dia</option>
+                <option value="7">Depois de 7 dias</option>
+                <option value="30">Depois de 30 dias</option>
+                <option value="90">Depois de 90 dias</option>
+                <option value="0">Nunca</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="history-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

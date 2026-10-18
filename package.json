@@ -1,0 +1,57 @@
+{
+  "name": "ditado",
+  "productName": "Ditado",
+  "version": "0.4.1",
+  "description": "Ditado por voz em qualquer app: segure o atalho, fale, solte e o texto é colado.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icons": "electron scripts/make-icons.js",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "electron": "44.8.0",
+    "electron-builder": "26.15.3"
+  },
+  "allowScripts": {
+    "uiohook-napi": false,
+    "electron-winstaller": false
+  },
+  "build": {
+    "appId": "local.ditado",
+    "productName": "Ditado",
+    "copyright": "Uso pessoal",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "package.json",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**/*.node"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ditado",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Ditado-Setup.${ext}",
+      "uninstallDisplayName": "${productName}"
+    }
+  }
+}

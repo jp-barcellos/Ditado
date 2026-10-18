@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' mediastream: blob:" />
+    <title>Bem-vindo ao Ditado</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+  </head>
+  <body class="onboarding">
+    <div class="wizard">
+      <header>
+        <div class="brand"><img src="../../assets/icon.png" alt="" class="logo" />Ditado</div>
+        <ol id="dots" class="dots"></ol>
+      </header>
+
+      <!-- 1. Boas-vindas -->
+      <section class="step" data-title="Boas-vindas">
+        <h1>Fale em qualquer lugar. O texto aparece onde está o cursor.</h1>
+        <p>Segure um atalho, fale e solte. O Ditado transcreve, arruma a pontuação e cola o texto no app em que você estiver: e-mail, WhatsApp Web, Word, navegador.</p>
+        <p>Para isso ele usa um serviço de IA: <strong>Groq</strong> ou <strong>Google Gemini</strong>. Cada pessoa usa a própria chave. Este assistente mostra cada passo e leva uns 3 minutos.</p>
+        <div class="note">
+          <strong>Sua privacidade:</strong> o áudio de cada ditado vai direto para o serviço que você escolher, com a sua chave, e volta como texto. Nada passa por outro servidor. O histórico fica só no seu computador.
+        </div>
+      </section>
+
+      <!-- 2. Serviço de IA -->
+      <section class="step" data-title="Serviço de IA">
+        <h1>Qual serviço de IA você vai usar?</h1>
+        <div id="provider-choices" class="choices stacked"></div>
+        <p class="hint">Dá para trocar depois, nas configurações. Se a sua empresa forneceu uma chave do Gemini, escolha Google Gemini.</p>
+      </section>
+
+      <!-- 3. Chave -->
+      <section class="step" data-title="Chave">
+        <div data-provider="groq">
+          <h1>Crie sua chave grátis na Groq</h1>
+          <ol class="steps-list">
+            <li><button class="btn primary" data-link="groqKeys">Abrir o site da Groq</button><span class="hint">Abre no seu navegador.</span></li>
+            <li>Entre com sua conta <strong>Google</strong> ou com seu <strong>e-mail</strong>. Se for a primeira vez, a conta é criada na hora, sem cartão de crédito.</li>
+            <li>Na página <strong>API Keys</strong>, clique em <strong>Create API Key</strong>.</li>
+            <li>Dê um nome, por exemplo <em>Ditado</em>, e confirme.</li>
+            <li>Clique no botão de <strong>copiar</strong> ao lado da chave. Ela começa com <code>gsk_</code> e só aparece uma vez.</li>
+            <li>Volte aqui e cole a chave:</li>
+          </ol>
+        </div>
+        <div data-provider="gemini">
+          <h1>Cole sua chave do Gemini</h1>
+          <p><strong>Se a sua empresa forneceu a chave</strong>, é só colar abaixo. Ela começa com <code>AIza</code>.</p>
+          <p><strong>Para criar uma por conta própria:</strong></p>
+          <ol class="steps-list">
+            <li><button class="btn primary" data-link="geminiKeys">Abrir o Google AI Studio</button><span class="hint">Abre no seu navegador.</span></li>
+            <li>Entre com sua conta <strong>Google</strong>.</li>
+            <li>Clique em <strong>Create API key</strong>, escolha (ou crie) um projeto e confirme.</li>
+            <li>Copie a chave, que começa com <code>AIza</code>, e cole aqui:</li>
+          </ol>
+        </div>
+        <div class="key-form">
+          <input id="key-input" type="password" autocomplete="off" spellcheck="false" />
+          <button id="key-paste" class="btn">Colar</button>
+          <button id="key-save" class="btn primary">Verificar</button>
+        </div>
+        <p id="key-message" class="hint"></p>
+        <p class="hint">A chave fica guardada criptografada pelo Windows, só neste computador. Ninguém mais tem acesso a ela.</p>
+      </section>
+
+      <!-- 4. Privacidade -->
+      <section class="step" data-title="Privacidade">
+        <div data-provider="groq">
+          <h1>Recomendado: peça à Groq para não guardar seus ditados</h1>
+          <p>Por padrão, a Groq pode guardar o que você envia por até 30 dias. Dá para desligar isso em um minuto:</p>
+          <ol class="steps-list">
+            <li><button class="btn primary" data-link="groqDataControls">Abrir as configurações da Groq</button></li>
+            <li>Se não abrir direto, vá em <strong>Settings → Data Controls</strong>.</li>
+            <li>Ligue <strong>Global ZDR</strong> (Zero Data Retention). Se pedir confirmação, confirme.</li>
+            <li>Confira se <strong>Inference APIs ZDR</strong> também ficou ligado.</li>
+          </ol>
+          <p class="hint">Isso não muda nada no funcionamento do Ditado. Se preferir, pule e faça depois.</p>
+        </div>
+        <div data-provider="gemini">
+          <h1>Sobre a privacidade no Gemini</h1>
+          <ul class="steps-list">
+            <li><strong>Chave da empresa</strong> (projeto do Google Cloud com faturamento ativo): o Google não usa seus ditados para treinar modelos. As regras de retenção são as do contrato da empresa com o Google.</li>
+            <li><strong>Chave gratuita do AI Studio</strong>: o Google pode usar o conteúdo enviado para melhorar os produtos dele. Evite ditar informações sigilosas nesse caso.</li>
+          </ul>
+          <p><button class="btn" data-link="geminiTerms">Ler os termos da Gemini API</button></p>
+          <p class="hint">Se tiver dúvida, pergunte à TI da sua empresa qual chave usar.</p>
+        </div>
+      </section>
+
+      <!-- 5. Microfone -->
+      <section class="step" data-title="Microfone">
+        <h1>Escolha o microfone</h1>
+        <p>Fale alguma coisa: a barra verde deve se mexer.</p>
+        <div class="row">
+          <select id="microphone"></select>
+        </div>
+        <div class="meter"><div id="mic-meter-bar"></div></div>
+        <p id="mic-message" class="hint"></p>
+      </section>
+
+      <!-- 6. Atalho -->
+      <section class="step" data-title="Atalho">
+        <h1>Escolha o atalho para falar</h1>
+        <div id="presets" class="choices"></div>
+        <label class="check"><input id="double-tap" type="checkbox" /> Mãos livres: dois toques rápidos no atalho travam a gravação (mais um toque termina)</label>
+        <p class="hint">Dá para trocar depois, nas configurações, inclusive gravando qualquer outra combinação.</p>
+      </section>
+
+      <!-- 7. Teste -->
+      <section class="step" data-title="Teste">
+        <h1>Vamos testar</h1>
+        <p>Clique na caixa abaixo, <strong>segure <span id="test-keys"></span></strong>, diga uma frase e solte.</p>
+        <textarea id="test-area" rows="5" placeholder="O texto ditado aparece aqui…"></textarea>
+        <p id="test-message" class="hint">Uma barrinha "Ouvindo…" aparece na parte de baixo da tela enquanto você fala.</p>
+      </section>
+
+      <!-- 8. Pronto -->
+      <section class="step" data-title="Pronto">
+        <h1>Tudo pronto!</h1>
+        <ul class="howto-list" id="final-howto"></ul>
+        <label class="check"><input id="open-at-login" type="checkbox" /> Abrir o Ditado sozinho quando o Windows iniciar</label>
+        <p class="hint">O Ditado fica no ícone de microfone perto do relógio. Clique nele para abrir as configurações e o histórico.</p>
+      </section>
+
+      <footer>
+        <button id="back" class="btn">Voltar</button>
+        <span id="step-label" class="hint"></span>
+        <button id="next" class="btn primary">Começar</button>
+      </footer>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="onboarding.js"></script>
+  </body>
+</html>

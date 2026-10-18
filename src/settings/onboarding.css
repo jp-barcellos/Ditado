@@ -1,0 +1,36 @@
+body.onboarding { display: block; overflow: hidden; }
+.wizard { display: flex; flex-direction: column; height: 100vh; max-width: 760px; margin: 0 auto; padding: 22px 32px 18px; }
+.wizard header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.wizard .brand { padding: 0; }
+.dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.dots li { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+.dots li.done { background: var(--accent); opacity: 0.45; }
+.dots li.current { background: var(--accent); }
+
+.step { display: none; flex: 1; overflow-y: auto; }
+.step.active { display: block; }
+.step h1 { font-size: 21px; line-height: 1.3; }
+.step p { margin: 0 0 12px; }
+.note { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+code { background: var(--chip); border-radius: 4px; padding: 1px 5px; font-family: Consolas, monospace; }
+
+.steps-list { padding-left: 22px; margin: 0 0 14px; }
+.steps-list li { margin: 8px 0; }
+.steps-list .hint { margin-left: 8px; }
+
+.check { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; cursor: pointer; }
+.check input { margin-top: 3px; }
+
+#microphone { width: 100%; max-width: none; }
+.step .meter { height: 12px; margin: 14px 0 8px; }
+#test-area {
+  width: 100%; font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; resize: vertical;
+}
+.howto-list { padding-left: 20px; }
+.howto-list li { margin: 6px 0; }
+.howto-list kbd { background: var(--chip); border-radius: 4px; padding: 1px 6px; font: 600 12px "Segoe UI", sans-serif; border: 1px solid var(--border); }
+.success { color: #16a34a; font-weight: 600; }
+
+.wizard footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+.choices.stacked { flex-direction: column; }

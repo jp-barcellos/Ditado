@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Ícone grande (48 px ou mais): microfone neon com rede, inspirado na referência do usuário -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26307a"/>
+      <stop offset="1" stop-color="#0c1135"/>
+    </linearGradient>
+    <linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="170" y1="90" x2="350" y2="420">
+      <stop offset="0" stop-color="#d48cff"/>
+      <stop offset="0.5" stop-color="#8f8cff"/>
+      <stop offset="1" stop-color="#2fd8f0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="capsula"><rect x="204" y="96" width="104" height="168" rx="52"/></clipPath>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="19" y="19" width="474" height="474" rx="109" fill="none" stroke="#7b86ff" stroke-opacity="0.35" stroke-width="3"/>
+
+  <!-- rede: roxa à esquerda, ciano à direita -->
+  <g stroke-width="3" stroke-opacity="0.65" fill="none">
+    <path d="M146 150 L112 206 L96 268 L134 322 L112 206 M134 322 L176 290" stroke="#b58cff"/>
+    <path d="M366 146 L400 196 L420 258 L380 316 L400 196 M380 316 L338 292" stroke="#3fd0ee"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="146" cy="150" r="7" fill="#c99bff"/>
+    <circle cx="112" cy="206" r="10" fill="#c99bff"/>
+    <circle cx="96" cy="268" r="7" fill="#a98bff"/>
+    <circle cx="134" cy="322" r="9" fill="#a98bff"/>
+    <circle cx="366" cy="146" r="7" fill="#5fe0f5"/>
+    <circle cx="400" cy="196" r="10" fill="#5fe0f5"/>
+    <circle cx="420" cy="258" r="7" fill="#4ad6f2"/>
+    <circle cx="380" cy="316" r="9" fill="#4ad6f2"/>
+  </g>
+
+  <!-- malha dentro da cápsula -->
+  <g clip-path="url(#capsula)" stroke="#b9a6ff" stroke-opacity="0.4" stroke-width="3">
+    <path d="M150 96 L330 276 M180 96 L360 276 M210 96 L390 276 M120 96 L300 276 M90 96 L270 276 M60 96 L240 276"/>
+    <path d="M362 96 L182 276 M332 96 L152 276 M302 96 L122 276 M392 96 L212 276 M422 96 L242 276 M452 96 L272 276"/>
+  </g>
+
+  <!-- microfone -->
+  <g filter="url(#glow)" fill="none" stroke="url(#neon)" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="204" y="96" width="104" height="168" rx="52" stroke-width="14"/>
+    <rect x="190" y="238" width="132" height="30" rx="15" stroke-width="11"/>
+    <path d="M164 236 v18 a92 92 0 0 0 184 0 v-18" stroke-width="14"/>
+    <path d="M256 346 v50" stroke-width="14"/>
+    <path d="M204 408 h104" stroke-width="15"/>
+  </g>
+
+  <!-- brilho -->
+  <path filter="url(#glow)" fill="#ffffff" d="M352 74 C355 92 360 97 378 100 C360 103 355 108 352 126 C349 108 344 103 326 100 C344 97 349 92 352 74 Z"/>
+</svg>
