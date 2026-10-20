@@ -19,6 +19,18 @@ const LITERAL_INSTRUCTIONS = `Você recebe um áudio de alguém ditando um texto
 "transcricao": o que foi dito, com pontuação e maiúsculas corretas, sem resumir, traduzir ou responder ao conteúdo.
 Se o áudio não tiver fala, devolva o campo vazio.`;
 
+// Motivo que o Google devolve no erro (ex.: ACCESS_TOKEN_TYPE_UNSUPPORTED), para facilitar o diagnóstico.
+function googleReason(body) {
+  try {
+    const e = JSON.parse(body).error ?? {};
+    const reason = e.details?.find((d) => d.reason)?.reason ?? e.status;
+    const detail = [reason, e.message].filter(Boolean).join(': ').slice(0, 160);
+    return detail ? ` (${detail})` : '';
+  } catch {
+    return '';
+  }
+}
+
 // Pensar pouco deixa a resposta mais rápida. Cada família aceita níveis diferentes.
 function thinkingFor(model) {
   if (/^gemini-2\.5-flash/.test(model)) return { thinkingBudget: 0 };
@@ -55,8 +67,8 @@ async function callModel(audio, { apiKey, model, language, format, mimeType, pro
   if (!res.ok) {
     const text = await res.text().catch(() => '');
     const err = new Error(
-      res.status === 400 && /API key/i.test(text) ? 'Chave do Gemini inválida'
-      : res.status === 403 ? 'A chave do Gemini não tem permissão para a Generative Language API'
+      (res.status === 400 && /API key/i.test(text)) || res.status === 401 ? `Chave do Gemini inválida${googleReason(text)}`
+      : res.status === 403 ? `A chave do Gemini não tem permissão para a Generative Language API${googleReason(text)}`
       : res.status === 429 ? 'Limite do Gemini atingido; tente em instantes'
       : `Gemini (${model}) respondeu ${res.status}: ${text.slice(0, 200)}`,
     );
@@ -111,7 +123,9 @@ async function listGeminiModels(apiKey) {
   do {
     const url = `${API}/models?pageSize=1000${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
     const res = await fetch(url, { headers: { 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(10_000) });
-    if (res.status === 400 || res.status === 401 || res.status === 403) throw new Error('chave inválida ou sem acesso à Gemini API');
+    if (res.status === 400 || res.status === 401 || res.status === 403) {
+      throw new Error(`chave inválida ou sem acesso à Gemini API${googleReason(await res.text().catch(() => ''))}`);
+    }
     if (!res.ok) throw new Error(`o Google respondeu ${res.status}`);
     const data = await res.json();
     for (const m of data.models ?? []) {

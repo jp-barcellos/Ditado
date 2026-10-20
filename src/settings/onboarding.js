@@ -13,16 +13,18 @@ const PROVIDERS = {
     name: 'Groq',
     of: 'da Groq',
     desc: 'Grátis para uso pessoal, com conta Google ou e-mail. Muito rápido.',
-    prefix: 'gsk_',
+    prefixes: ['gsk_'],
   },
   gemini: {
     name: 'Google Gemini',
     of: 'do Gemini',
     desc: 'Para quem já tem uma chave do Gemini, por exemplo fornecida pela empresa, ou quer criar uma no Google AI Studio.',
-    prefix: 'AIza',
+    // Desde 28/05/2026 o Google AI Studio cria chaves "AQ."; chaves antigas começam com "AIza".
+    prefixes: ['AQ.', 'AIza'],
   },
 };
 const provider = () => PROVIDERS[state.settings.provider];
+const prefixText = () => provider().prefixes.join(' ou ');
 
 let state = null;
 let current = 0;
@@ -110,7 +112,7 @@ function renderProvider() {
     ),
   );
   document.querySelectorAll('[data-provider]').forEach((node) => node.classList.toggle('hidden', node.dataset.provider !== currentProvider));
-  $('key-input').placeholder = `${provider().prefix}...`;
+  $('key-input').placeholder = provider().prefixes.map((p) => `${p}...`).join(' ou ');
   if (state.settings.apiKeySet) {
     $('key-message').replaceChildren(el('span', { className: 'success', textContent: `✓ Chave ${provider().of} já salva (${state.settings.apiKeyHint}).` }));
   }
@@ -123,15 +125,15 @@ $('key-paste').addEventListener('click', async () => {
     $('key-input').value = key;
     $('key-save').click();
   } else {
-    $('key-message').textContent = `A área de transferência não tem uma chave ${provider().of} (começando com ${provider().prefix}). Copie a chave e tente de novo.`;
+    $('key-message').textContent = `A área de transferência não tem uma chave ${provider().of} (começando com ${prefixText()}). Copie a chave e tente de novo.`;
   }
 });
 
 $('key-save').addEventListener('click', async () => {
   const key = $('key-input').value.trim();
   if (!key) return;
-  if (!key.startsWith(provider().prefix)) {
-    $('key-message').textContent = `Essa não parece uma chave ${provider().of}: ela começa com ${provider().prefix}.`;
+  if (!provider().prefixes.some((p) => key.startsWith(p))) {
+    $('key-message').textContent = `Essa não parece uma chave ${provider().of}: ela começa com ${prefixText()}.`;
     return;
   }
   $('key-message').textContent = `Verificando a chave ${provider().of}…`;

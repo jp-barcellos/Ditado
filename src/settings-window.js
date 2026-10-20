@@ -28,7 +28,8 @@ const LINKS = {
 // Formato das chaves de cada provedor (para reconhecer a chave copiada).
 const KEY_PATTERNS = {
   groq: /^gsk_[A-Za-z0-9]{20,}$/,
-  gemini: /^AIza[0-9A-Za-z_-]{30,}$/,
+  // "AQ." (chaves novas do AI Studio, desde 28/05/2026) ou "AIza" (antigas).
+  gemini: /^(AQ\.[0-9A-Za-z_.-]{20,}|AIza[0-9A-Za-z_-]{30,})$/,
 };
 const isProvider = (p) => settings.PROVIDERS.includes(p);
 

@@ -181,7 +181,7 @@ $('mic-test').addEventListener('click', () => (micStream ? stopMicTest() : start
 
 const PROVIDERS = {
   groq: { name: 'Groq', of: 'da Groq', desc: 'Grátis para uso pessoal. Whisper para transcrever e outro modelo para revisar.', placeholder: 'gsk_...' },
-  gemini: { name: 'Google Gemini', of: 'do Gemini', desc: 'Use a chave da sua empresa ou do Google AI Studio. Um modelo faz tudo.', placeholder: 'AIza...' },
+  gemini: { name: 'Google Gemini', of: 'do Gemini', desc: 'Use a chave da sua empresa ou do Google AI Studio. Um modelo faz tudo.', placeholder: 'AQ... ou AIza...' },
 };
 const providerOf = () => PROVIDERS[state.settings.provider].of;
 

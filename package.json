@@ -1,7 +1,7 @@
 {
   "name": "ditado",
   "productName": "Ditado",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Ditado por voz em qualquer app: segure o atalho, fale, solte e o texto é colado.",
   "main": "src/main.js",
   "private": true,
