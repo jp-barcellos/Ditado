@@ -59,15 +59,22 @@ function createRecorderWindow() {
   });
 }
 
-function createOverlayWindow() {
+// Embaixo, no centro da tela principal.
+function overlayBounds() {
   const width = 380;
   const height = 64;
   const { workArea } = screen.getPrimaryDisplay();
-  overlayWin = new BrowserWindow({
+  return {
     width,
     height,
     x: Math.round(workArea.x + (workArea.width - width) / 2),
     y: workArea.y + workArea.height - height - 24,
+  };
+}
+
+function createOverlayWindow() {
+  overlayWin = new BrowserWindow({
+    ...overlayBounds(),
     frame: false,
     transparent: true,
     resizable: false,
@@ -80,6 +87,12 @@ function createOverlayWindow() {
   });
   overlayWin.setAlwaysOnTop(true, 'screen-saver');
   overlayWin.setIgnoreMouseEvents(true);
+  // Se o processo da página cair, a janela fica transparente (invisível) até ser recarregada.
+  overlayWin.webContents.on('render-process-gone', (_e, { reason }) => {
+    if (overlayWin.isDestroyed()) return; // app fechando
+    log('a barra flutuante caiu, recarregando:', reason);
+    overlayWin.webContents.reload();
+  });
   overlayWin.loadFile(path.join(__dirname, 'overlay.html'));
 }
 
@@ -90,6 +103,8 @@ function setOverlay(next, message) {
     setTimeout(() => state === 'idle' && overlayWin.hide(), 150);
     return;
   }
+  // Recalcula sempre: a tela pode ter mudado (monitor desconectado, resolução, escala).
+  overlayWin.setBounds(overlayBounds());
   overlayWin.showInactive();
   overlayWin.webContents.send('overlay:state', { state: next, message });
   if (next === 'error' || next === 'info') errorTimer = setTimeout(() => setOverlay('hidden'), 3500);
